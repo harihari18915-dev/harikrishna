@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f8f6f1">
+  <meta name="description" content="Discover thoughtful everyday fashion at Maison.">
+  <title>Maison — Everyday, considered.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="announcement">Complimentary shipping on orders over $100 <span>✳</span></div>
+  <header class="site-header">
+    <a class="brand" href="#" aria-label="Maison home">maison<span>.</span></a>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a href="#shop" data-nav-category="all">New arrivals</a>
+      <a href="#shop" data-nav-category="men">Men</a>
+      <a href="#shop" data-nav-category="women">Women</a>
+      <a href="#shop" data-nav-category="accessories">Accessories</a>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-button search-toggle" aria-label="Search products" title="Search">⌕</button>
+      <button class="cart-trigger" aria-label="Open shopping bag">Bag <span class="cart-count">0</span></button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-label="Spring collection">
+      <img class="hero-image" src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=2000&q=85" alt="Model wearing a relaxed, neutral spring outfit">
+      <div class="hero-shade"></div>
+      <div class="hero-content">
+        <p class="eyebrow">The spring edit · 2026</p>
+        <h1>Get dressed.<br>Feel like <em>yourself.</em></h1>
+        <p class="hero-copy">Considered pieces for wherever the day takes you.</p>
+        <a class="button button-dark" href="#shop">Explore the collection <span>↗</span></a>
+      </div>
+      <span class="hero-note">Made for the in-between moments.</span>
+    </section>
+
+    <section class="category-strip" aria-label="Shop collections">
+      <a href="#shop" class="category-card category-men" data-category-link="men">
+        <img src="https://images.unsplash.com/photo-1617137968427-85924c800a22?auto=format&fit=crop&w=900&q=80" alt="Men's contemporary clothing">
+        <span>01 / For him</span><strong>Men's collection <i>↗</i></strong>
+      </a>
+      <a href="#shop" class="category-card category-women" data-category-link="women">
+        <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=900&q=80" alt="Women's contemporary clothing">
+        <span>02 / For her</span><strong>Women's collection <i>↗</i></strong>
+      </a>
+      <a href="#shop" class="category-card category-accessories" data-category-link="accessories">
+        <img src="https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=900&q=80" alt="A thoughtfully designed leather handbag">
+        <span>03 / The details</span><strong>Everyday accessories <i>↗</i></strong>
+      </a>
+    </section>
+
+    <section class="shop-section" id="shop">
+      <div class="shop-heading">
+        <div>
+          <p class="eyebrow">A little something for every day</p>
+          <h2>Pieces to <em>keep.</em></h2>
+        </div>
+        <p class="shop-intro">Easy layers. Thoughtful details. The kind of things<br class="desktop-break"> you'll reach for again and again.</p>
+      </div>
+
+      <div class="shop-toolbar">
+        <div class="category-tabs" aria-label="Filter by collection">
+          <button class="filter-button active" data-category="all">Everything <span>08</span></button>
+          <button class="filter-button" data-category="women">Women</button>
+          <button class="filter-button" data-category="men">Men</button>
+          <button class="filter-button" data-category="accessories">Accessories</button>
+        </div>
+        <div class="shop-controls">
+          <label class="search-box" id="search-box">
+            <span aria-hidden="true">⌕</span>
+            <input type="search" id="product-search" placeholder="Find your thing..." aria-label="Search products">
+          </label>
+          <label class="sort-label" for="sort-select">Sort:</label>
+          <select id="sort-select" aria-label="Sort products by price">
+            <option value="featured">Featured</option>
+            <option value="price-asc">Price: low to high</option>
+            <option value="price-desc">Price: high to low</option>
+          </select>
+        </div>
+      </div>
+      <p class="results-message" id="results-message" aria-live="polite"></p>
+      <div class="product-grid" id="product-grid"></div>
+    </section>
+
+    <section class="closing-note">
+      <span class="closing-star">✳</span>
+      <p>Less, but <em>better.</em></p>
+      <span>Wear it your way. Every single day.</span>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <a class="brand" href="#" aria-label="Maison home">maison<span>.</span></a>
+    <p>Good things, made to be lived in.</p>
+    <span>© 2026 Maison Studio</span>
+  </footer>
+
+  <div class="cart-overlay" id="cart-overlay" hidden>
+    <button class="overlay-backdrop" aria-label="Close shopping bag"></button>
+    <aside class="cart-drawer" role="dialog" aria-modal="true" aria-labelledby="cart-title">
+      <div class="cart-header">
+        <div><p class="eyebrow">A very good choice</p><h2 id="cart-title">Your bag <span class="cart-count">0</span></h2></div>
+        <button class="close-cart" aria-label="Close shopping bag">×</button>
+      </div>
+      <div class="cart-items" id="cart-items"></div>
+      <div class="cart-empty" id="cart-empty"><span>✳</span><p>Your bag is taking a little breather.</p><button class="text-link" id="continue-shopping">Find something lovely ↗</button></div>
+      <div class="cart-footer" id="cart-footer">
+        <div class="subtotal-row"><span>Subtotal</span><strong id="cart-total">$0.00</strong></div>
+        <p>Shipping and taxes calculated at checkout.</p>
+        <button class="button button-dark checkout-button">Continue to checkout <span>↗</span></button>
+      </div>
+    </aside>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
